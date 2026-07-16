@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Alisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #14122b;
+  }
+</style>
+</head>
+<body>
+<div class="alisa-page">
+  <style>
+    .alisa-page {
+      --bg-deep: #14122b;
+      --bg-mid: #241f4d;
+      --bg-mid2: #2f2760;
+      --petal-deep: #4B3F8C;
+      --petal-light: #C2B4FF;
+      --accent-bright: #8C7BEF;
+      --stem-green: #4f6b52;
+      --leaf-green: #3f5a43;
+      --text-cream: #f4f1fb;
+      --text-muted: #b6ace0;
+      --gold: #e8c77a;
+
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 6vh 5vw 4vh;
+      box-sizing: border-box;
+      background: linear-gradient(160deg, var(--bg-deep), var(--bg-mid) 45%, var(--bg-mid2) 100%);
+      background-size: 200% 200%;
+      animation: alisa-bgshift 18s ease-in-out infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-cream);
+      isolation: isolate;
+    }
+
+    .alisa-page * { box-sizing: border-box; }
+
+    @keyframes alisa-bgshift {
+      0%   { background-position: 0% 0%; }
+      50%  { background-position: 100% 60%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    .alisa-firefly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .alisa-firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6d8 0%, var(--gold) 40%, transparent 70%);
+      opacity: 0;
+      animation-name: alisa-drift, alisa-glow;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes alisa-drift {
+      0%   { transform: translate(0, 0); }
+      50%  { transform: translate(18px, -26px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes alisa-glow {
+      0%, 100% { opacity: 0; }
+      50% { opacity: .9; }
+    }
+
+    .alisa-hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .alisa-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      font-size: clamp(0.6rem, 1.4vw, 0.8rem);
+      color: var(--text-muted);
+      margin: 0 0 0.6rem;
+    }
+
+    .alisa-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      margin: 0;
+      line-height: 1;
+      color: var(--text-cream);
+      text-shadow: 0 0 30px rgba(140, 123, 239, 0.55), 0 0 70px rgba(140, 123, 239, 0.25);
+    }
+
+    .alisa-subline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+      color: var(--text-muted);
+      margin: 0.5rem 0 0;
+      letter-spacing: 0.02em;
+    }
+
+    .alisa-underline {
+      width: min(220px, 40vw);
+      height: 2px;
+      margin: 1rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+    .alisa-underline::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      font-size: 0.8rem;
+      background: var(--bg-mid);
+      padding: 0 0.4rem;
+    }
+
+    .alisa-quote-stage {
+      position: relative;
+      z-index: 2;
+      min-height: 5.5em;
+      max-width: 640px;
+      width: 90vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .alisa-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+      color: var(--text-cream);
+      margin: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      position: relative;
+      padding: 0 0.5em;
+    }
+    .alisa-quote::before {
+      content: '“';
+      color: var(--accent-bright);
+      opacity: 0.6;
+      font-size: 1.4em;
+      margin-right: 0.05em;
+    }
+    .alisa-quote::after {
+      content: '”';
+      color: var(--accent-bright);
+      opacity: 0.6;
+      font-size: 1.4em;
+      margin-left: 0.05em;
+    }
+    .alisa-quote.alisa-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .alisa-garden-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(1000px, 96vw);
+    }
+    .alisa-garden-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .alisa-stem-group {
+      transform-origin: var(--ox) 400px;
+      animation: alisa-sway var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes alisa-sway {
+      0%   { transform: rotate(calc(var(--sway, 2deg) * -1)); }
+      50%  { transform: rotate(var(--sway, 2deg)); }
+      100% { transform: rotate(calc(var(--sway, 2deg) * -1)); }
+    }
+
+    .alisa-flower { cursor: pointer; }
+    .alisa-flower .alisa-petals {
+      transform: scale(0.5);
+      transform-origin: 0px 0px;
+      transition: transform 0.7s cubic-bezier(.34,1.56,.64,1), filter 0.7s ease;
+      filter: drop-shadow(0 0 0px transparent);
+    }
+    .alisa-flower.alisa-bloomed .alisa-petals {
+      transform: scale(1);
+      filter: drop-shadow(0 0 8px var(--accent-bright));
+    }
+    .alisa-flower .alisa-hit {
+      fill: transparent;
+    }
+    .alisa-flower:focus-visible .alisa-hit {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.5;
+    }
+    .alisa-flower:focus { outline: none; }
+
+    .alisa-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .alisa-signature {
+      position: relative;
+      z-index: 2;
+      margin-top: 2.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .alisa-page, .alisa-stem-group, .alisa-firefly {
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .alisa-page { padding: 5vh 4vw 3vh; }
+      .alisa-hero { margin-bottom: 1.4rem; }
+    }
+  </style>
+
+  <div class="alisa-firefly-layer" id="alisaFireflies"></div>
+
+  <div class="alisa-hero">
+    <p class="alisa-eyebrow">a small garden, just for</p>
+    <h1 class="alisa-name">Alisa</h1>
+    <p class="alisa-subline">To the most beautiful and perfect girl in the world.</p>
+    <div class="alisa-underline"></div>
+  </div>
+
+  <div class="alisa-quote-stage">
+    <p class="alisa-quote" id="alisaQuote"></p>
+  </div>
+
+  <div class="alisa-garden-wrap">
+    <svg id="alisaGarden" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="alisaPetalGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#372a70"/>
+          <stop offset="45%" stop-color="#6C5CE7"/>
+          <stop offset="100%" stop-color="#D8CFFF"/>
+        </linearGradient>
+        <linearGradient id="alisaPetalGradInner" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#4B3F8C"/>
+          <stop offset="50%" stop-color="#8778EE"/>
+          <stop offset="100%" stop-color="#E4DCFF"/>
+        </linearGradient>
+        <radialGradient id="alisaThroatGrad" cx="50%" cy="100%" r="80%">
+          <stop offset="0%" stop-color="#241a52"/>
+          <stop offset="100%" stop-color="#241a52" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="alisaLeafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#5c7a5e"/>
+          <stop offset="100%" stop-color="#374d3a"/>
+        </linearGradient>
+        <linearGradient id="alisaBudGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#3a2f6e"/>
+          <stop offset="100%" stop-color="#6C5CE7"/>
+        </linearGradient>
+      </defs>
+      <!-- ground line, subtle -->
+      <ellipse cx="500" cy="400" rx="480" ry="10" fill="#0f0e24" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <p class="alisa-hint">tap a lily to hear something sweet</p>
+
+  <p class="alisa-signature">with love, from Krutarth</p>
+
+  <script>
+  (function() {
+    const root = document.currentScript.closest('.alisa-page');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = root.querySelector('#alisaGarden');
+    const quoteEl = root.querySelector('#alisaQuote');
+    const fireflyLayer = root.querySelector('#alisaFireflies');
+
+    const quotes = [
+      "When I see you, I forget about everything else.",
+      "Alisa, you're the calm at the end of every loud day.",
+      "Some flowers open once a season. My favourite one opens every time you smile.",
+      "If anyone ever asked me to point toward god's finest creation, I'd smile... and point towards you.",
+      "The universe spent billions of years creating stars. I think it outdid itself when it created you."
+    ];
+
+    let currentIndex = -1;
+    let hasBloomedOnce = false;
+
+    function showQuote(idx) {
+      const immediate = !hasBloomedOnce;
+      currentIndex = idx;
+      hasBloomedOnce = true;
+      const setText = () => {
+        quoteEl.textContent = quotes[idx];
+        requestAnimationFrame(() => quoteEl.classList.add('alisa-show'));
+      };
+      if (immediate) {
+        setText();
+      } else {
+        quoteEl.classList.remove('alisa-show');
+        setTimeout(setText, 350);
+      }
+    }
+
+    function bloom(flowerGroup, quoteIndex) {
+      root.querySelectorAll('.alisa-flower.alisa-bloomed').forEach(f => {
+        if (f !== flowerGroup) f.classList.remove('alisa-bloomed');
+      });
+      flowerGroup.classList.add('alisa-bloomed');
+      showQuote(quoteIndex);
+    }
+
+    function createFlower(cx, cy, scale, quoteIndex) {
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'alisa-flower');
+      g.setAttribute('transform', `translate(${cx},${cy}) scale(${scale})`);
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', 'lily flower, tap to reveal a note');
+
+      const hit = document.createElementNS(svgNS, 'circle');
+      hit.setAttribute('class', 'alisa-hit');
+      hit.setAttribute('r', '38');
+      g.appendChild(hit);
+
+      const petals = document.createElementNS(svgNS, 'g');
+      petals.setAttribute('class', 'alisa-petals');
+      const wobble = (Math.random() * 10 - 5);
+
+      // soft throat shadow sits behind everything
+      const throat = document.createElementNS(svgNS, 'ellipse');
+      throat.setAttribute('cx', '0');
+      throat.setAttribute('cy', '-4');
+      throat.setAttribute('rx', '10');
+      throat.setAttribute('ry', '7');
+      throat.setAttribute('fill', 'url(#alisaThroatGrad)');
+      petals.appendChild(throat);
+
+      // outer whorl - 3 longer tepals
+      for (let i = 0; i < 3; i++) {
+        const petal = document.createElementNS(svgNS, 'path');
+        petal.setAttribute('d', 'M0,0 C-6,-6 -10,-17 -9,-28 C-8,-37 -4,-44 0,-48 C4,-44 8,-37 9,-28 C10,-17 6,-6 0,0 Z');
+        petal.setAttribute('fill', 'url(#alisaPetalGrad)');
+        petal.setAttribute('transform', `rotate(${i * 120 + wobble})`);
+        petals.appendChild(petal);
+        const midrib = document.createElementNS(svgNS, 'path');
+        midrib.setAttribute('d', 'M0,-3 C-0.5,-16 0.5,-32 0,-42');
+        midrib.setAttribute('stroke', '#2c2158');
+        midrib.setAttribute('stroke-width', '0.6');
+        midrib.setAttribute('opacity', '0.45');
+        midrib.setAttribute('fill', 'none');
+        midrib.setAttribute('transform', `rotate(${i * 120 + wobble})`);
+        petals.appendChild(midrib);
+      }
+
+      // inner whorl - 3 shorter tepals, offset between the outer ones
+      for (let i = 0; i < 3; i++) {
+        const petal = document.createElementNS(svgNS, 'path');
+        petal.setAttribute('d', 'M0,0 C-5,-5 -8,-13 -7,-22 C-6,-29 -3,-35 0,-38 C3,-35 6,-29 7,-22 C8,-13 5,-5 0,0 Z');
+        petal.setAttribute('fill', 'url(#alisaPetalGradInner)');
+        petal.setAttribute('transform', `rotate(${i * 120 + 60 + wobble})`);
+        petals.appendChild(petal);
+      }
+
+      // stamens - thin curved filaments with dark anthers, plus one longer pistil
+      for (let i = 0; i < 6; i++) {
+        const angle = i * 60 + wobble + (Math.random() * 8 - 4);
+        const len = 34 + Math.random() * 6;
+        const stamen = document.createElementNS(svgNS, 'g');
+        stamen.setAttribute('transform', `rotate(${angle})`);
+        const filament = document.createElementNS(svgNS, 'path');
+        filament.setAttribute('d', `M0,0 Q${1.5},${-len * 0.6} 0,${-len}`);
+        filament.setAttribute('stroke', '#E7DCFF');
+        filament.setAttribute('stroke-width', '0.7');
+        filament.setAttribute('fill', 'none');
+        filament.setAttribute('opacity', '0.85');
+        stamen.appendChild(filament);
+        const anther = document.createElementNS(svgNS, 'ellipse');
+        anther.setAttribute('cx', '0');
+        anther.setAttribute('cy', -len);
+        anther.setAttribute('rx', '1.6');
+        anther.setAttribute('ry', '2.6');
+        anther.setAttribute('fill', '#3a2a52');
+        stamen.appendChild(anther);
+        petals.appendChild(stamen);
+      }
+      const pistil = document.createElementNS(svgNS, 'path');
+      pistil.setAttribute('d', `M0,0 Q2,-24 0,-46`);
+      pistil.setAttribute('stroke', '#E7DCFF');
+      pistil.setAttribute('stroke-width', '0.8');
+      pistil.setAttribute('fill', 'none');
+      pistil.setAttribute('transform', `rotate(${wobble * 0.6})`);
+      petals.appendChild(pistil);
+      const stigma = document.createElementNS(svgNS, 'circle');
+      stigma.setAttribute('r', '1.2');
+      stigma.setAttribute('fill', '#D9CB6E');
+      stigma.setAttribute('transform', `rotate(${wobble * 0.6}) translate(0,-46)`);
+      petals.appendChild(stigma);
+
+      g.appendChild(petals);
+
+      const trigger = () => bloom(g, quoteIndex);
+      g.addEventListener('click', trigger);
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); }
+      });
+
+      return g;
+    }
+
+    function createBud(cx, cy, scale) {
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('transform', `translate(${cx},${cy}) rotate(${Math.random() * 20 - 10}) scale(${scale})`);
+      const bud = document.createElementNS(svgNS, 'path');
+      bud.setAttribute('d', 'M0,0 C-4,-4 -5,-12 -3,-20 C-2,-25 0,-28 0,-28 C0,-28 2,-25 3,-20 C5,-12 4,-4 0,0 Z');
+      bud.setAttribute('fill', 'url(#alisaBudGrad)');
+      g.appendChild(bud);
+      return g;
+    }
+
+    function createLeaf(x, len, angle) {
+      const g = document.createElementNS(svgNS, 'g');
+      const rad = (angle * Math.PI) / 180;
+      const midX = x + Math.sin(rad) * len * 0.55;
+      const midY = 400 - Math.cos(rad) * len * 0.55;
+      const tipX = x + Math.sin(rad) * len;
+      const tipY = 400 - Math.cos(rad) * len;
+      const width = 5 + len * 0.045;
+      const nx = Math.cos(rad), ny = Math.sin(rad);
+      const leaf = document.createElementNS(svgNS, 'path');
+      leaf.setAttribute('d', `M${x},400 Q${midX + nx * width},${midY + ny * width} ${tipX},${tipY} Q${midX - nx * width * 0.6},${midY - ny * width * 0.6} ${x},400 Z`);
+      leaf.setAttribute('fill', 'url(#alisaLeafGrad)');
+      leaf.setAttribute('opacity', '0.92');
+      g.appendChild(leaf);
+      const vein = document.createElementNS(svgNS, 'path');
+      vein.setAttribute('d', `M${x},399 Q${midX},${midY} ${tipX},${tipY}`);
+      vein.setAttribute('stroke', '#2c4230');
+      vein.setAttribute('stroke-width', '0.6');
+      vein.setAttribute('opacity', '0.4');
+      vein.setAttribute('fill', 'none');
+      g.appendChild(vein);
+      return g;
+    }
+
+    function createStem(x, height, quoteIndex) {
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'alisa-stem-group');
+      const sway = (0.5 + Math.random() * 0.6).toFixed(2);
+      const dur = (6 + Math.random() * 3).toFixed(2);
+      const delay = (Math.random() * 4).toFixed(2);
+      g.style.setProperty('--ox', x + 'px');
+      g.style.setProperty('--sway', sway + 'deg');
+      g.style.setProperty('--dur', dur + 's');
+      g.style.setProperty('--delay', '-' + delay + 's');
+
+      g.appendChild(createLeaf(x - 5, height * 0.4, -26));
+      g.appendChild(createLeaf(x + 5, height * 0.36, 22));
+      g.appendChild(createLeaf(x, height * 0.22, -4));
+
+      const topY = 400 - height;
+      const stem = document.createElementNS(svgNS, 'path');
+      stem.setAttribute('d', `M${x},400 C${x - 6},${400 - height * 0.5} ${x + 6},${400 - height * 0.75} ${x},${topY}`);
+      stem.setAttribute('stroke', '#4f6b52');
+      stem.setAttribute('stroke-width', '4');
+      stem.setAttribute('fill', 'none');
+      stem.setAttribute('stroke-linecap', 'round');
+      g.appendChild(stem);
+
+      // a few unopened buds around the hero bloom, for a natural partial umbel
+      const buds = [[-22, 10], [21, 12], [-13, -16], [12, -18]];
+      buds.forEach(pos => {
+        const pedicel = document.createElementNS(svgNS, 'path');
+        pedicel.setAttribute('d', `M${x},${topY} Q${x + pos[0] * 0.6},${topY + pos[1] * 0.5} ${x + pos[0]},${topY + pos[1]}`);
+        pedicel.setAttribute('stroke', '#3f5a43');
+        pedicel.setAttribute('stroke-width', '1.3');
+        pedicel.setAttribute('fill', 'none');
+        g.appendChild(pedicel);
+        g.appendChild(createBud(x + pos[0], topY + pos[1], (0.7 + Math.random() * 0.25).toFixed(2)));
+      });
+
+      // the one hero flower for this stem, carrying its own line
+      const flower = createFlower(x, topY, 1.3, quoteIndex);
+      g.appendChild(flower);
+
+      return g;
+    }
+
+    const stemDefs = [
+      { x: 150, h: 260 },
+      { x: 340, h: 310 },
+      { x: 500, h: 345 },
+      { x: 660, h: 300 },
+      { x: 850, h: 255 }
+    ];
+    stemDefs.forEach((def, i) => {
+      svg.appendChild(createStem(def.x, def.h, i));
+    });
+
+    for (let i = 0; i < 14; i++) {
+      const f = document.createElement('div');
+      f.className = 'alisa-firefly';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.top = (Math.random() * 90) + '%';
+      const dur = (3 + Math.random() * 4).toFixed(2);
+      const delay = (Math.random() * 5).toFixed(2);
+      f.style.animationDuration = dur + 's, ' + (dur * 1.1).toFixed(2) + 's';
+      f.style.animationDelay = '-' + delay + 's, -' + delay + 's';
+      fireflyLayer.appendChild(f);
+    }
+
+  })();
+  </script>
+</div>
+</body>
+</html>
